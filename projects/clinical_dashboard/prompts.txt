@@ -1,0 +1,126 @@
+JHU · Applied Generative AI & Agentic AI · Week 2
+Copy prompts and commands
+Follow the slides in order. Match the P or C number, select Copy, then paste into Codex or the VS Code terminal as marked.
+
+On Windows use python or py in place of python3 if necessary. This page works offline.
+
+Setup
+Pass 1
+Break
+Pass 2
+Pass 3
+Pass 4
+Pass 5
+Appendix
+Setup
+P1 Slide 3 · Codex · Exercise 1 · Workspace
+Copy
+Open your clinic workspace
+Check this workspace for project_notes.md, appointments_sample.csv and check_entry_checks.py. Check the Python version. Tell me whether I am ready to build. Do not change files.
+C1 Slide 3 · Terminal · Exercise 1 · Workspace
+Copy
+Open your clinic workspace
+python3 --version
+Pass 1
+P2 Slide 7 · Codex · Pass 1 · Step 2 · Ask for a Plan
+Copy
+Plan before writing code
+I need a Python tool for tracking clinic appointment expenses. Propose a build order and the parts it needs. Do not write code or change files.
+P3 Slide 8 · Codex · Pass 1 · Step 2 · Scope
+Copy
+Bring the plan into scope
+Read project_notes.md. Give me a revised plan within its version 1 scope. Name each of the six pieces and its file. Do not change files.
+P4 Slide 9 · Codex · Pass 1 · Step 3 · Convert to Tasks
+Copy
+Make a small work list
+Read project_notes.md. Create clinic_tracker.py with VALID_CATEGORIES and empty function stubs for check_entry, add_appointment, total_by_category, save and load. Create clinic_report.py with an empty build_report stub. Use the four-argument check_entry signature from check_entry_checks.py. Add one short comment per stub. Do not implement any function yet.
+P5 Slide 10 · Codex · Pass 1 · Step 4 · Implement One Task
+Copy
+Reject an invalid appointment
+Read project_notes.md and check_entry_checks.py. Implement only check_entry(patient_ref, date, category, cost) in clinic_tracker.py. Return a list of problems; an empty list means accepted. Convert numeric text to a number before comparing. Keep the rules in project_notes.md and make the negative-cost comparison explicit. Do not edit the checks or build another piece.
+P6 Slide 11 · Codex · Pass 1 · Step 5 · Add Validation Hooks
+Copy
+Mark the assumptions in the code
+Read check_entry in clinic_tracker.py and project_notes.md. Explain check_entry in plain language and quote the zero-cost decision from the notes. Then add a short # ASSUMPTION: comment above each line in check_entry that relies on something the notes do not say. Change nothing else.
+C2 Slide 13 · Terminal · Pass 1 · Step 6 · Generate Tests
+Copy
+Run the supplied checks
+python3 check_entry_checks.py
+C3 Slide 16 · Terminal · Pass 1 · Step 7 · Debug and Review
+Copy
+See which checks catch it
+python3 check_entry_checks.py
+P7 Slide 17 · Codex · Pass 1 · Step 7 · Debug and Review
+Copy
+Repair the comparison
+Read clinic_tracker.py and check_entry_checks.py. The exact-zero check now FAILS: expected accepted, got refused. Explain the root cause in one sentence. Fix only the cause in check_entry, using project_notes.md. Do not change the checks.
+C4 Slide 17 · Terminal · Pass 1 · Step 7 · Debug and Review
+Copy
+Repair the comparison
+python3 check_entry_checks.py
+P8 Slide 18 · Codex · Pass 1 · Step 8 · Refactor and Repeat
+Copy
+Keep the same behaviour
+Review check_entry for needless complexity. Make a small readability improvement only if it preserves the rules in project_notes.md. Explain how numeric text like '120.00' is handled. Do not change the checks or any other function.
+C5 Slide 18 · Terminal · Pass 1 · Step 8 · Refactor and Repeat
+Copy
+Keep the same behaviour
+python3 -c "from clinic_tracker import check_entry; print(check_entry('PT-001','2026-08-03','Consultation','120.00'))"
+Break
+C6 Slide 19 · Terminal · Break · Six minutes
+Copy
+Ready for the next pass
+python3 check_entry_checks.py
+Pass 2
+P9 Slide 20 · Codex · Pass 2 · Implement One Task
+Copy
+Add an appointment safely
+Read project_notes.md. Implement only add_appointment(appointments, patient_ref, date, category, cost). Call check_entry; if refused, print the problems and return the unchanged list. Otherwise append a dictionary with these four fields, cost as a number, and return the list. Leave all other pieces alone.
+P10 Slide 21 · Codex · Pass 2 · Generate Tests
+Copy
+Check what gets stored
+Create check_add_appointment.py using the printed expected/got/PASS or FAIL pattern from check_entry_checks.py. Check a good entry increases the length from 0 to 1, a zero-cost entry is added, and a minus 50 entry leaves the list unchanged and prints a reason. Do not change clinic_tracker.py.
+C7 Slide 21 · Terminal · Pass 2 · Generate Tests
+Copy
+Check what gets stored
+python3 check_add_appointment.py
+C8 Slide 22 · Terminal · Pass 2 · Review and repeat
+Copy
+Check the refusal yourself
+python3 -c "from clinic_tracker import add_appointment; a=[]; add_appointment(a,'PT-001','2026-08-03','Consultation',-50); print(len(a))"
+Pass 3
+P11 Slide 23 · Codex · Pass 3 · Total spending
+Copy
+Total each expense category
+Read project_notes.md. Implement only total_by_category(appointments) in clinic_tracker.py. Return a dictionary with every valid category, including zero for no visits. Add every matching cost, including repeated categories. Write check_totals.py using appointments_sample.csv and an empty list; print expected, got and PASS or FAIL for Consultation 240.00 and an empty list with all category totals zero. Do not implement other pieces.
+C9 Slide 23 · Terminal · Pass 3 · Total spending
+Copy
+Total each expense category
+python3 check_totals.py
+Pass 4
+P12 Slide 24 · Codex · Pass 4 · Save and reopen
+Copy
+Keep the appointment records
+Read project_notes.md. Implement save(appointments, file_path='appointments.csv') and load(file_path='appointments.csv') in clinic_tracker.py. Use CSV with the four named fields; load returns an empty list if the file is missing, converts numeric cost text, and rejects invalid rows using check_entry. Create check_storage.py to print PASS or FAIL for missing file, saving and reopening the sample to a separate temporary file with identical records, and a negative-cost row being refused. Do not edit the sample or other pieces.
+C10 Slide 24 · Terminal · Pass 4 · Save and reopen
+Copy
+Keep the appointment records
+python3 check_storage.py
+Pass 5
+P13 Slide 25 · Codex · Pass 5 · Build the report
+Copy
+Prepare the budget summary
+Read project_notes.md. Implement build_report in clinic_report.py using VALID_CATEGORIES, load and total_by_category from clinic_tracker.py. When the script runs, read appointments_sample.csv and print visits, spend to two decimals and percentage share for every valid category, even if zero. Print grand visits and spend, and name the largest cost driver. Handle zero total without dividing by zero. Do not edit the sample or tracker.
+C11 Slide 25 · Terminal · Pass 5 · Build the report
+Copy
+Prepare the budget summary
+python3 clinic_report.py
+C12 Slide 27 · Terminal · Pass 5 · Check an invalid row
+Copy
+Test the imported data
+python3 clinic_report.py
+Appendix
+C13 Slide 29 · Terminal · Appendix · After the session
+Copy
+Rebuild one piece yourself
+python3 clinic_report.py
