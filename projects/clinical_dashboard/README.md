@@ -121,6 +121,8 @@ refactor without changing behaviour before starting the next pass.
 
 ## Implementation details
 
+For a new-joiner walkthrough, see [`ONBOARDING.md`](ONBOARDING.md).
+
 The working files are:
 
 | File | Purpose |
