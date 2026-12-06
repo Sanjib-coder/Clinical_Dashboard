@@ -60,16 +60,16 @@ The build order is:
 
 ```mermaid
 flowchart TD
-    Input[appointments_sample.csv or new records] --> Load[load()]
-    Load --> Validate[check_entry()]
-    Validate --> Add[add_appointment()]
-    Add --> Records[Appointment records]
-    Records --> Totals[total_by_category()]
-    Records --> Save[save()]
-    Records --> Report[build_report()]
+    Input["appointments_sample.csv or new records"] --> Load["load()"]
+    Load --> Validate["check_entry()"]
+    Validate --> Add["add_appointment()"]
+    Add --> Records["Appointment records"]
+    Records --> Totals["total_by_category()"]
+    Records --> Save["save()"]
+    Records --> Report["build_report()"]
     Totals --> Report
-    Report --> Summary[Visits, spend, share, largest cost driver]
-    Checks[check_*.py] -. verifies .-> Validate
+    Report --> Summary["Visits, spend, share, largest cost driver"]
+    Checks["check_*.py"] -. verifies .-> Validate
     Checks -. verifies .-> Add
     Checks -. verifies .-> Totals
     Checks -. verifies .-> Save
