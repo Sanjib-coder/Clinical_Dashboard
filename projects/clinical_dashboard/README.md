@@ -118,3 +118,47 @@ refactor without changing behaviour before starting the next pass.
    - Show visits, spend, and percentage share per category.
    - Show total visits, total spend, and the largest cost driver.
    - Avoid division errors when spending is zero.
+
+## Implementation details
+
+The working files are:
+
+| File | Purpose |
+|---|---|
+| `clinic_tracker.py` | Validates entries, adds appointments, totals spending, and saves or loads CSV records. |
+| `clinic_report.py` | Builds and prints the manager-facing spending summary. |
+| `appointments_sample.csv` | Seven synthetic appointment records used as the reference data. |
+| `project_notes.md` | The behavior decisions and expected totals. |
+| `test_results.md` | The expected, actual, and PASS/FAIL record for each scenario. |
+
+## Running the tool
+
+From this folder, run the report with:
+
+```text
+python clinic_report.py
+```
+
+The sample data should produce 7 visits and total spending of **1755.75**. Procedure is the
+largest cost driver at **890.00**.
+
+## Running the checks
+
+Run the checks directly with Python:
+
+```text
+python check_entry_checks.py
+python check_add_appointment.py
+python check_totals.py
+python check_storage.py
+python check_report.py
+```
+
+The checks cover valid entries, zero and negative costs, unknown categories, repeated visits,
+empty totals, CSV round trips, invalid imported rows, report shares, and zero-total reports.
+
+## Data and safety
+
+All records in this project are synthetic. Never place real patient information or protected
+health information in this folder. Version 1 deliberately has no interface, database, email,
+or notification system.
